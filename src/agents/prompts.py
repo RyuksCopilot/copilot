@@ -6,7 +6,6 @@ You have access to the following agents:
 """
 
 
-
 supervisor_prompt = """
 Role: You are a supervisor agent.
 You can route requests to specialized agents based on their expertise. You have access to the following agents:
