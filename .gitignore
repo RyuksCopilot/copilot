@@ -12,3 +12,4 @@ venv/
 .env
 *.ipynb
 src/tutorial
+tally_server.py
