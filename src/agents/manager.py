@@ -6,8 +6,10 @@ from langgraph.prebuilt import create_react_agent
 from langchain_core.tools import tool # Import tool decorator
 from dotenv import load_dotenv
 import os
-from tally_erp.tools import get_liabilities_assets_tool,get_company_name_tool  # Import the tool from your agents module
-from prompts import accounting_supervisor_agent_prompt,tally_erp_agent_prompt,supervisor_prompt  # Import the prompt for the supervisor agent
+
+# from tally_erp.tools import get_liabilities_assets_tool,get_company_name_tool  # Import the tool from your agents module
+from tally_erp.agent import tally_erp_agent
+from prompts import accounting_supervisor_agent_prompt,supervisor_prompt  # Import the prompt for the supervisor agent
 llm_model = "gemini-2.5-flash-lite"  # Import the LLM model constant
 load_dotenv()
 
@@ -21,12 +23,13 @@ def ocr_invoice_tool(image_path: str) -> dict:
 llm_for_agents = ChatGoogleGenerativeAI(model=llm_model)
 
 # Define the ReAct agent for liabilities/assets
-tally_erp_agent = create_react_agent(
-    model=llm_for_agents,
-    tools=[get_liabilities_assets_tool,get_company_name_tool],
-    name="tally_erp_agent",
-    prompt=tally_erp_agent_prompt
-)
+
+# tally_erp_agent = create_react_agent(
+#     model=llm_for_agents,
+#     tools=[get_liabilities_assets_tool,get_company_name_tool],
+#     name="tally_erp_agent",
+#     prompt=tally_erp_agent_prompt
+# )
 
 # Define other ReAct agents
 communication_supervisor = create_react_agent(
@@ -47,12 +50,14 @@ document_supervisor = create_react_agent(
 supervisor_llm = ChatGoogleGenerativeAI(model=llm_model)
 
 
+
 accounting_supervisor_app = create_supervisor(
     agents=[tally_erp_agent],  # Here, get_liabilities_assets_agent is the sub-agent
     model=llm_for_agents,  # LLM for the accounting supervisor to decide routing
     supervisor_name="Accounting Supervisor",
     prompt=accounting_supervisor_agent_prompt,
 ).compile(name="accounting_supervisor")
+
 
 
 # Create the main Business Copilot Supervisor workflow
