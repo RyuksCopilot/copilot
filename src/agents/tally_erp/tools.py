@@ -24,3 +24,25 @@ def get_company_name_tool() -> str:
     else:
         print("Company name not found in the response.")
     return company_name.text if company_name is not None else "Unknown Company"
+
+@tool
+def create_ledger_entry_tool(entry_data: dict) -> str:
+    """Creates a ledger entry in the accounting system.
+    Args:
+        entry_data (dict): Data for the ledger entry.
+        entry_data = {
+            "ledger_name": "Ramesh Kumar",
+            "group_name": "Sundry Debtors",
+            "is_billwise": True,
+            "is_party": True,
+            "is_bank": False
+        }
+    """
+    # Placeholder for actual integration with accounting software
+    print(f"Creating ledger entry with data: {entry_data}")
+    response = requests.post("http://127.0.0.1:5000/create_ledger_entry", json=entry_data)
+    print(f"API Response: {response.text}")
+    if response.status_code == 200:
+        return "Ledger entry created successfully."
+    else:
+        return "Failed to create ledger entry."

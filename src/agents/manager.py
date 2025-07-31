@@ -11,7 +11,6 @@ import os
 from tally_erp.agent import tally_erp_agent
 from prompts import accounting_supervisor_agent_prompt,supervisor_prompt  # Import the prompt for the supervisor agent
 llm_model = "gemini-2.5-flash-lite"  # Import the LLM model constant
-load_dotenv()
 
 
 @tool
@@ -73,15 +72,23 @@ workflow = create_supervisor(
 )
 
 app = workflow.compile()
-
+# app.get_graph().draw_mermaid_png(output_file_path="business_copilot_supervisor_graph.png")
 
 # --- Invocation ---
 result = app.invoke({
     "messages": [
         {
             "role": "user",
-            "content": "Get me the company name from Tally ERP software"
-        }
+            "content": """Create a ledger with the following details:
+            - Name: RD Dwivedi
+            - Group: Sundry Debtors
+            - Billwise: Yes
+            - Party: Yes
+            - Bank: No
+            Software used is Tally ERP.
+            """}
+        # {"role": "user",
+        #  "content":"Fetch me the company name from Tally ERP."},
     ]
 })
 
